@@ -1,0 +1,28 @@
+# Sécurité du dossier d'upload d'images
+
+# Autoriser l'accès aux images
+<FilesMatch "\.(jpg|jpeg|png|gif)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Interdire l'exécution de scripts PHP et autres
+<FilesMatch "\.(php|phtml|php3|php4|php5|pl|py|cgi|sh|exe|asp|aspx|jsp)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Désactiver l'indexation des fichiers
+Options -Indexes
+
+# Interdire l'accès direct aux fichiers .htaccess
+<Files .htaccess>
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Empêcher le hotlinking (vol de bande passante)
+RewriteEngine on
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^http://(www\.)?localhost/.*$ [NC]
+RewriteRule \.(jpg|jpeg|png|gif)$ - [F]

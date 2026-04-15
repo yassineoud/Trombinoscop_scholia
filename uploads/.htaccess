@@ -1,0 +1,8 @@
+# Sécurité du dossier uploads principal
+
+# Désactiver l'indexation
+Options -Indexes
+
+# Interdire l'accès direct
+Order Allow,Deny
+Deny from all
